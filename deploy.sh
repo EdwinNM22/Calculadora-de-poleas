@@ -20,14 +20,6 @@ echo "→ Servidor: ${SSH_USER}@${SSH_HOST}"
 echo "→ Ruta remota: ${REMOTE_DIR}"
 echo "→ El servidor hace git pull de GitHub y copia el HTML al sitio."
 echo
-echo "Antes de continuar: sube tus cambios a GitHub (git push) desde esta PC."
-read -r -p "¿Ya hiciste push a origin/${GIT_BRANCH}? [s/N] " confirm
-case "${confirm,,}" in s|sí|si|y|yes) ;; *)
-  echo "Cancelado. Haz git push y vuelve a ejecutar ./deploy.sh"
-  exit 0
-  ;;
-esac
-echo
 
 ssh -o PreferredAuthentications=password,publickey \
   -o PubkeyAuthentication=yes \
